@@ -7,7 +7,9 @@
     "build": "nx build",
     "test": "nx test",
     "migrate": "npx prisma migrate deploy",
-    "db:seed": "dotenv -e .env -- sh -c 'curl -X POST \"localhost:$PORT/api/test-utils/seed-db\" -H \"Authorization: Bearer $TEST_UTILS_TOKEN\"'"
+    "db:seed": "dotenv -e .env -- sh -c 'curl -X POST \"localhost:$PORT/api/test-utils/seed-db\" -H \"Authorization: Bearer $TEST_UTILS_TOKEN\"'",
+    "backend:restart": "dotenv -e .env -- sh -c pkill -f \"dist/api/main.js\" || true && npx nx build api --skip-nx-cache && PORT=30400 HOST=127.0.0.1 DATABASE_URL='postgresql://myuser:mypassword@localhost:30432/mydb' TEST_UTILS_TOKEN='foo.bar.baz' node dist/api/main.js",
+    "db:refresh": "dotenv -e .env -- sh -c 'curl -X POST \"localhost:$PORT/api/test-utils/reset-db\" -H \"Authorization: Bearer $TEST_UTILS_TOKEN\" && yarn db:seed'"
   },
   "private": true,
   "prisma": {
